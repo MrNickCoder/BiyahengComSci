@@ -11,7 +11,7 @@ export function ParallaxClouds() {
     <div ref={containerRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div
         data-parallax-sun
-        className="absolute right-[8%] top-20 h-28 w-28 rounded-full bg-journey-sky/35 blur-sm sm:h-36 sm:w-36"
+        className="absolute right-[8%] top-20 h-28 w-28 rounded-full bg-gradient-to-br from-amber-200 via-yellow-200 to-orange-200 opacity-70 blur-sm sm:h-36 sm:w-36"
       />
       {[0.025, 0.04, 0.018].map((speed, index) => (
         <svg
