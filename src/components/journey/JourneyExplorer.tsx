@@ -34,7 +34,7 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
     <>
       <HeroIntro postCount={posts.length} />
 
-      <section aria-label="Find journey notes" className="rounded-3xl border border-white/80 bg-white/80 p-4 shadow-sm backdrop-blur sm:flex sm:items-end sm:justify-between sm:gap-5 sm:p-5">
+      <section aria-label="Find journey notes" className="rounded-3xl border border-journey-mist/60 bg-white/80 p-4 shadow-sm backdrop-blur sm:flex sm:items-end sm:justify-between sm:gap-5 sm:p-5">
         <div className="flex-1">
           <label htmlFor="post-search" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">Search the route</label>
           <input
@@ -43,7 +43,7 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search titles, lessons, or tags…"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-xl border border-journey-mist bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-journey-teal focus:ring-2 focus:ring-journey-mist"
           />
         </div>
         <div className="mt-3 sm:mt-0 sm:w-56">
@@ -52,7 +52,7 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
             id="tag-filter"
             value={tagFilter}
             onChange={(event) => setTagFilter(event.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-xl border border-journey-mist bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-journey-teal focus:ring-2 focus:ring-journey-mist"
           >
             <option value="all">All tags</option>
             {availableTags.map((tag) => <option key={tag} value={tag}>{tag}</option>)}
@@ -68,7 +68,7 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
           return (
             <section id={milestone.id} data-milestone={milestone.point - 1} key={milestone.id} className="scroll-mt-24">
               <div className="mx-auto mb-10 max-w-2xl text-center">
-                <span className={`mb-3 inline-block rounded-full border px-3.5 py-1 text-xs font-bold uppercase tracking-wider ${accentClasses[milestone.accent]}`}>
+                <span className="mb-3 inline-block rounded-full border border-journey-mist bg-journey-ice px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-journey-teal">
                   {milestone.label}
                 </span>
                 <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{milestone.title}</h2>
@@ -89,7 +89,7 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
                   </PostCarousel>
                 )
               ) : (
-                <p className="rounded-2xl border border-dashed border-sky-200 bg-white/60 p-6 text-center text-sm text-slate-500">
+                <p className="rounded-2xl border border-dashed border-journey-sky bg-white/60 p-6 text-center text-sm text-stone-500">
                   {hasActiveFilters
                     ? "No notes match your search at this stop."
                     : "The notes for this stop are still being written."}
@@ -102,12 +102,3 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
     </>
   );
 }
-
-const accentClasses: Record<string, string> = {
-  blue: "border-blue-200 bg-blue-100 text-blue-800",
-  teal: "border-teal-200 bg-teal-100 text-teal-800",
-  indigo: "border-indigo-200 bg-indigo-100 text-indigo-800",
-  amber: "border-amber-200 bg-amber-100 text-amber-900",
-  emerald: "border-emerald-200 bg-emerald-100 text-emerald-800",
-  rose: "border-rose-200 bg-rose-100 text-rose-800",
-};

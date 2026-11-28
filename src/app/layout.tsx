@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen overflow-x-hidden pb-[3.1875rem] antialiased selection:bg-amber-200 selection:text-slate-900 sm:pb-[4.6875rem]">
+      <body className="min-h-screen overflow-x-hidden pb-[3.1875rem] antialiased selection:bg-journey-mist selection:text-slate-900 sm:pb-[4.6875rem]">
         <Navbar />
         <ParallaxClouds />
         {children}

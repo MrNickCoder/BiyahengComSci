@@ -24,7 +24,7 @@ export function CloudPaperCard({
       <div className="paper-sheet relative z-10 flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div className="paper-margin-line pl-3.5 sm:pl-4">
           <div className="mb-2.5 flex items-center justify-between gap-2">
-            <span className="rounded-full border border-blue-200 bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
+            <span className="rounded-full border border-journey-mist bg-journey-ice px-2.5 py-0.5 text-[11px] font-semibold text-journey-teal">
               {post.tags[0] ?? "Journey note"}
             </span>
             <time className="text-xs font-medium text-slate-400" dateTime={post.date}>
@@ -47,7 +47,7 @@ export function CloudPaperCard({
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{post.summary}</p>
           <div className="mt-3.5 flex flex-wrap gap-1.5">
             {post.tags.map((tag) => (
-              <span key={tag} className="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
+              <span key={tag} className="rounded-md bg-journey-ice px-2.5 py-0.5 text-[11px] font-medium text-journey-teal">
                 {tag}
               </span>
             ))}
@@ -57,7 +57,7 @@ export function CloudPaperCard({
           <span className="font-hand text-lg text-slate-500">Cloud note #{noteNumber}</span>
           <Link
             href={`/posts/${encodeURIComponent(post.slug)}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-journey-teal px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-slate-800"
           >
             Read paper <span aria-hidden="true">→</span>
           </Link>

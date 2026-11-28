@@ -68,7 +68,7 @@ export function PostCarousel({ label, children }: PostCarouselProps) {
             aria-label={`Scroll ${label} posts left`}
             disabled={!scrollState.canScrollBack}
             onClick={() => scrollPosts(-1)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-journey-mist bg-white text-journey-teal shadow-sm transition hover:border-journey-teal disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span aria-hidden="true">←</span>
           </button>
@@ -77,7 +77,7 @@ export function PostCarousel({ label, children }: PostCarouselProps) {
             aria-label={`Scroll ${label} posts right`}
             disabled={!scrollState.canScrollForward}
             onClick={() => scrollPosts(1)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-journey-mist bg-white text-journey-teal shadow-sm transition hover:border-journey-teal disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span aria-hidden="true">→</span>
           </button>
@@ -88,7 +88,7 @@ export function PostCarousel({ label, children }: PostCarouselProps) {
         role="region"
         aria-label={`${label} posts`}
         tabIndex={0}
-        className="post-carousel-viewport overflow-x-auto overflow-y-hidden overscroll-x-contain pb-5 pt-6 focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-blue-600 snap-x snap-mandatory"
+        className="post-carousel-viewport overflow-x-auto overflow-y-hidden overscroll-x-contain pb-5 pt-6 focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-journey-teal snap-x snap-mandatory"
       >
         <div className="post-carousel-track">
           {children}

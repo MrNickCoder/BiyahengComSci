@@ -4,6 +4,10 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-hand: "Caveat", cursive;
+  --color-journey-ice: #eef5ff;
+  --color-journey-mist: #b4d4ff;
+  --color-journey-sky: #86b6f6;
+  --color-journey-teal: #176b87;
 }
 
 html {
@@ -11,8 +15,8 @@ html {
 }
 
 body {
-  color: #0f172a;
-  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 25%, #f8fafc 65%, #fef3c7 100%);
+  color: #1e293b;
+  background: var(--color-journey-ice);
 }
 
 .cloud-wrapper {
@@ -28,7 +32,7 @@ body {
   inset: 6px -10px -8px;
   border-radius: 22px 26px 24px 24px;
   background: #fff;
-  box-shadow: 0 14px 30px -8px rgb(14 116 144 / 14%), 0 4px 10px -2px rgb(15 23 42 / 5%);
+  box-shadow: 0 14px 30px -8px rgb(23 107 135 / 10%), 0 4px 10px -2px rgb(15 23 42 / 4%);
   pointer-events: none;
 }
 
@@ -56,16 +60,16 @@ body {
 }
 
 .paper-sheet {
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgb(180 212 255 / 65%);
   border-radius: 16px;
-  background-color: #fffdf9;
-  background-image: linear-gradient(to bottom, transparent 27px, #e2e8f0 28px);
+  background-color: #fffefa;
+  background-image: linear-gradient(to bottom, transparent 27px, rgb(180 212 255 / 36%) 28px);
   background-size: 100% 28px;
   box-shadow: 0 6px 18px rgb(15 23 42 / 6%);
 }
 
 .paper-margin-line {
-  border-left: 2px solid rgb(248 113 113 / 45%);
+  border-left: 2px solid rgb(23 107 135 / 28%);
 }
 
 .post-carousel-viewport {
@@ -148,7 +152,7 @@ body {
 }
 
 .markdown-content blockquote {
-  border-left: 3px solid #fbbf24;
+  border-left: 3px solid #86b6f6;
   padding-left: 1rem;
   color: #475569;
   font-style: italic;

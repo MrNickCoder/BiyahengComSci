@@ -8,7 +8,6 @@ export interface Milestone {
   title: string;
   description: string;
   key: PostMilestone | "intro";
-  accent: string;
 }
 
 export const MILESTONES: Milestone[] = [
@@ -20,7 +19,6 @@ export const MILESTONES: Milestone[] = [
     title: "Welcome aboard",
     description: "A quick introduction before the journey begins.",
     key: "intro",
-    accent: "amber",
   },
   {
     id: "point-2",
@@ -30,7 +28,6 @@ export const MILESTONES: Milestone[] = [
     title: "Foundations & first lines of code",
     description: "From Hello World to learning how to think like a programmer.",
     key: "1st-year",
-    accent: "blue",
   },
   {
     id: "point-3",
@@ -40,7 +37,6 @@ export const MILESTONES: Milestone[] = [
     title: "Data structures & core computer science",
     description: "Building stronger fundamentals, one algorithm at a time.",
     key: "2nd-year",
-    accent: "teal",
   },
   {
     id: "point-4",
@@ -50,7 +46,6 @@ export const MILESTONES: Milestone[] = [
     title: "Software engineering, web & capstone prep",
     description: "Collaborating, shipping projects, and preparing for capstone.",
     key: "3rd-year",
-    accent: "indigo",
   },
   {
     id: "point-5",
@@ -60,7 +55,6 @@ export const MILESTONES: Milestone[] = [
     title: "Industry immersion & real-world engineering",
     description: "Lessons from joining a team and working on production software.",
     key: "ojt",
-    accent: "emerald",
   },
   {
     id: "point-6",
@@ -70,7 +64,6 @@ export const MILESTONES: Milestone[] = [
     title: "Capstone deployment & specialization",
     description: "Bringing the big ideas to life and preparing for industry.",
     key: "4th-year",
-    accent: "amber",
   },
   {
     id: "point-7",
@@ -80,6 +73,5 @@ export const MILESTONES: Milestone[] = [
     title: "Looking back on the ride",
     description: "The lessons, people, and small wins that made the journey.",
     key: "reflection",
-    accent: "rose",
   },
 ];

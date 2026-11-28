@@ -37,7 +37,7 @@ export function MarkdownRenderer({ post }: { post: BlogPost }) {
             ) : null;
           },
           a: ({ href, children }) => (
-            <a href={href} target="_blank" rel="noreferrer" className="font-semibold text-blue-700 underline decoration-blue-200 underline-offset-4">
+            <a href={href} target="_blank" rel="noreferrer" className="font-semibold text-journey-teal underline decoration-journey-sky underline-offset-4 hover:text-slate-950">
               {children}
             </a>
           ),
