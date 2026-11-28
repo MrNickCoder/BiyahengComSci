@@ -1,0 +1,68 @@
+import Image from "next/image";
+import Link from "next/link";
+import { resolveContentImage } from "@/lib/image-url";
+import type { BlogPost } from "@/types/blog";
+
+function contentImageLoader({ src }: { src: string }) {
+  return src;
+}
+
+export function CloudPaperCard({
+  post,
+  noteNumber,
+  className = "",
+}: {
+  post: BlogPost;
+  noteNumber: number;
+  className?: string;
+}) {
+  const coverImage = resolveContentImage(post.coverImage, post.assetBaseUrl, post.repoRawBaseUrl);
+
+  return (
+    <article className={`cloud-wrapper relative flex flex-col pt-6 ${className}`}>
+      <div aria-hidden="true" className="cloud-backdrop" />
+      <div className="paper-sheet relative z-10 flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div className="paper-margin-line pl-3.5 sm:pl-4">
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <span className="rounded-full border border-blue-200 bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
+              {post.tags[0] ?? "Journey note"}
+            </span>
+            <time className="text-xs font-medium text-slate-400" dateTime={post.date}>
+              {new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(new Date(post.date))}
+            </time>
+          </div>
+          <h3 className="font-display text-lg font-bold leading-snug text-slate-900 sm:text-xl">{post.title}</h3>
+          {coverImage && (
+            <Image
+              loader={contentImageLoader}
+              unoptimized
+              src={coverImage}
+              alt=""
+              width={1200}
+              height={675}
+              sizes="(max-width: 768px) 100vw, 500px"
+              className="mt-3 max-h-44 w-full rounded-xl object-cover"
+            />
+          )}
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{post.summary}</p>
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
+            {post.tags.map((tag) => (
+              <span key={tag} className="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="mt-5 flex items-center justify-between border-t border-slate-200/80 pl-3.5 pt-3 sm:pl-4">
+          <span className="font-hand text-lg text-slate-500">Cloud note #{noteNumber}</span>
+          <Link
+            href={`/posts/${encodeURIComponent(post.slug)}`}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+          >
+            Read paper <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
