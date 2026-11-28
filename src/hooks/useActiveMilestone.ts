@@ -5,16 +5,12 @@ import { MILESTONES } from "@/config/milestones";
 
 export function useActiveMilestone() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0);
-
         const trigger = window.innerHeight * 0.38;
         let current = 0;
         MILESTONES.forEach((milestone, index) => {
@@ -35,5 +31,5 @@ export function useActiveMilestone() {
     };
   }, []);
 
-  return { activeIndex, progress };
+  return activeIndex;
 }

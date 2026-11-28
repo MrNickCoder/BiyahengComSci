@@ -9,16 +9,26 @@ import type { BlogPost } from "@/types/blog";
 
 export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
   const [query, setQuery] = useState("");
-  const [milestoneFilter, setMilestoneFilter] = useState("all");
+  const [tagFilter, setTagFilter] = useState("all");
+  const availableTags = useMemo(
+    () => [...new Set(posts.flatMap((post) => post.tags))].sort((a, b) => a.localeCompare(b)),
+    [posts],
+  );
 
-  const filteredPosts = useMemo(() => {
+  const searchedPosts = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
-    return posts.filter((post) => {
-      const matchesMilestone = milestoneFilter === "all" || post.milestone === milestoneFilter;
-      const searchableText = [post.title, post.summary, ...post.tags].join(" ").toLocaleLowerCase();
-      return matchesMilestone && (!term || searchableText.includes(term));
-    });
-  }, [milestoneFilter, posts, query]);
+    return term
+      ? posts.filter((post) => {
+          const searchableText = [post.title, post.summary, ...post.tags].join(" ").toLocaleLowerCase();
+          return searchableText.includes(term);
+        })
+      : posts;
+  }, [posts, query]);
+
+  const filteredPosts = useMemo(
+    () => searchedPosts.filter((post) => tagFilter === "all" || post.tags.includes(tagFilter)),
+    [searchedPosts, tagFilter],
+  );
 
   return (
     <>
@@ -37,29 +47,29 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
           />
         </div>
         <div className="mt-3 sm:mt-0 sm:w-56">
-          <label htmlFor="milestone-filter" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">Filter by stop</label>
+          <label htmlFor="tag-filter" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">Filter by tag</label>
           <select
-            id="milestone-filter"
-            value={milestoneFilter}
-            onChange={(event) => setMilestoneFilter(event.target.value)}
+            id="tag-filter"
+            value={tagFilter}
+            onChange={(event) => setTagFilter(event.target.value)}
             className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           >
-            <option value="all">All milestones</option>
-            {MILESTONES.filter((milestone) => milestone.key !== "intro").map((milestone) => (
-              <option key={milestone.key} value={milestone.key}>{milestone.label}</option>
-            ))}
+            <option value="all">All tags</option>
+            {availableTags.map((tag) => <option key={tag} value={tag}>{tag}</option>)}
           </select>
         </div>
       </section>
 
       <div className="space-y-24 sm:space-y-32">
         {MILESTONES.filter((milestone) => milestone.key !== "intro").map((milestone) => {
-          const stagePosts = filteredPosts.filter((post) => post.milestone === milestone.key);
+          const postsForMilestone = milestone.key === "reflection" ? searchedPosts : filteredPosts;
+          const stagePosts = postsForMilestone.filter((post) => post.milestone === milestone.key);
+          const hasActiveFilters = Boolean(query.trim()) || (milestone.key !== "reflection" && tagFilter !== "all");
           return (
             <section id={milestone.id} data-milestone={milestone.point - 1} key={milestone.id} className="scroll-mt-24">
               <div className="mx-auto mb-10 max-w-2xl text-center">
                 <span className={`mb-3 inline-block rounded-full border px-3.5 py-1 text-xs font-bold uppercase tracking-wider ${accentClasses[milestone.accent]}`}>
-                  Stop {milestone.point} · {milestone.label}
+                  {milestone.label}
                 </span>
                 <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{milestone.title}</h2>
                 <p className="mt-2 text-sm text-slate-600 sm:text-base">{milestone.description}</p>
@@ -72,20 +82,17 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
                 ) : (
                   <PostCarousel label={milestone.label}>
                     {stagePosts.map((post, index) => (
-                      <CloudPaperCard
-                        key={post.slug}
-                        post={post}
-                        noteNumber={index + 1}
-                        className="w-[min(84vw,34rem)] shrink-0 snap-start sm:w-[calc((100%_-_2rem)/2)] xl:w-[calc((100%_-_4rem)/3)]"
-                      />
+                      <div className="post-carousel-slide" key={post.slug}>
+                        <CloudPaperCard post={post} noteNumber={index + 1} className="h-full" />
+                      </div>
                     ))}
                   </PostCarousel>
                 )
               ) : (
                 <p className="rounded-2xl border border-dashed border-sky-200 bg-white/60 p-6 text-center text-sm text-slate-500">
-                  {posts.length === filteredPosts.length
-                    ? "The notes for this stop are still being written."
-                    : "No notes match this search at this stop."}
+                  {hasActiveFilters
+                    ? "No notes match your search at this stop."
+                    : "The notes for this stop are still being written."}
                 </p>
               )}
             </section>

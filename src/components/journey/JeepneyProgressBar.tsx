@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { MILESTONES } from "@/config/milestones";
 import { useActiveMilestone } from "@/hooks/useActiveMilestone";
 import Link from "next/link";
@@ -20,10 +21,49 @@ function MiniJeepney() {
 }
 
 export function JeepneyProgressBar() {
-  const { activeIndex, progress } = useActiveMilestone();
+  const activeIndex = useActiveMilestone();
   const isHomePage = usePathname() === "/";
-  const visibleProgress = isHomePage ? progress : 0;
   const visibleActiveIndex = isHomePage ? activeIndex : 0;
+  const routeRef = useRef<HTMLDivElement>(null);
+  const routeTrackRef = useRef<HTMLDivElement>(null);
+  const stopRefs = useRef<Array<HTMLElement | null>>([]);
+  const [routeProgress, setRouteProgress] = useState<{ stopCenter: number; fillWidth: number } | null>(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const updatePosition = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const route = routeRef.current;
+        const routeTrack = routeTrackRef.current;
+        const stop = stopRefs.current[visibleActiveIndex];
+        if (!route || !routeTrack || !stop) return;
+
+        const routeBounds = route.getBoundingClientRect();
+        const trackBounds = routeTrack.getBoundingClientRect();
+        const stopBounds = stop.getBoundingClientRect();
+        const stopCenter = stopBounds.left + stopBounds.width / 2 - routeBounds.left;
+        const fillWidth = Math.max(0, stopBounds.left + stopBounds.width / 2 - trackBounds.left);
+        setRouteProgress((current) =>
+          current &&
+          Math.abs(current.stopCenter - stopCenter) < 0.5 &&
+          Math.abs(current.fillWidth - fillWidth) < 0.5
+            ? current
+            : { stopCenter, fillWidth },
+        );
+      });
+    };
+
+    updatePosition();
+    const observer = new ResizeObserver(updatePosition);
+    if (routeRef.current) observer.observe(routeRef.current);
+    window.addEventListener("resize", updatePosition);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, [visibleActiveIndex]);
 
   return (
     <nav
@@ -31,17 +71,20 @@ export function JeepneyProgressBar() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 shadow-[0_-8px_25px_-5px_rgba(15,23,42,.1)] backdrop-blur-md"
     >
       <div className="mx-auto max-w-5xl px-2 pb-2.5 pt-3 sm:px-6">
-        <div className="relative flex items-center justify-between">
-          <div className="absolute left-3 right-3 top-3.5 h-1.5 overflow-hidden rounded-full bg-slate-200">
+        <div ref={routeRef} className="relative flex items-center justify-between">
+          <div ref={routeTrackRef} className="absolute left-3 right-3 top-3.5 h-1.5 overflow-hidden rounded-full bg-slate-200">
             <div
               className="h-full rounded-full bg-gradient-to-r from-blue-600 via-teal-500 to-amber-500"
-              style={{ width: `${visibleProgress * 100}%` }}
+              style={{ width: `${routeProgress?.fillWidth ?? 0}px` }}
             />
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-3.5 z-20 -translate-x-1/2 transition-[left] duration-150"
-            style={{ left: `${3 + visibleProgress * 94}%` }}
+            className="pointer-events-none absolute -top-3.5 z-20 -translate-x-1/2 transition-[left] duration-200"
+            style={{
+              left: `${routeProgress?.stopCenter ?? 0}px`,
+              visibility: routeProgress === null ? "hidden" : "visible",
+            }}
           >
             <div className="flex items-center rounded-lg border-2 border-slate-900 bg-amber-400 px-1.5 py-0.5 shadow-md">
               <MiniJeepney />
@@ -81,6 +124,7 @@ export function JeepneyProgressBar() {
                     aria-current={isActive ? "step" : undefined}
                     onClick={() => document.getElementById(milestone.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
                     className={className}
+                    ref={(element) => { stopRefs.current[index] = element; }}
                   >
                     {content}
                   </button>
@@ -91,6 +135,7 @@ export function JeepneyProgressBar() {
                     title={`Go to Stop ${milestone.point}: ${milestone.label}`}
                     aria-label={`Go to Stop ${milestone.point}: ${milestone.label}`}
                     className={className}
+                    ref={(element) => { stopRefs.current[index] = element; }}
                   >
                     {content}
                   </Link>

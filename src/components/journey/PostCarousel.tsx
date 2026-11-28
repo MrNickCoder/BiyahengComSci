@@ -50,8 +50,13 @@ export function PostCarousel({ label, children }: PostCarouselProps) {
   function scrollPosts(direction: -1 | 1) {
     const viewport = viewportRef.current;
     if (!viewport) return;
+    const track = viewport.firstElementChild;
+    const slide = track?.firstElementChild;
+    if (!track || !slide) return;
+
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    viewport.scrollBy({ left: direction * viewport.clientWidth * 0.85, behavior });
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    viewport.scrollBy({ left: direction * (slide.getBoundingClientRect().width + gap), behavior });
   }
 
   return (
@@ -83,17 +88,12 @@ export function PostCarousel({ label, children }: PostCarouselProps) {
         role="region"
         aria-label={`${label} posts`}
         tabIndex={0}
-        className="post-carousel-viewport overflow-x-auto overscroll-x-contain pb-4 pt-6 focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-blue-600 snap-x snap-mandatory"
+        className="post-carousel-viewport overflow-x-auto overflow-y-hidden overscroll-x-contain pb-5 pt-6 focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-blue-600 snap-x snap-mandatory"
       >
-        <div className="flex items-stretch gap-8">
+        <div className="post-carousel-track">
           {children}
         </div>
       </div>
-      {scrollState.overflows && (
-        <p className="mt-1 text-center text-xs text-slate-500 sm:hidden">
-          Swipe to see more notes
-        </p>
-      )}
     </div>
   );
 }

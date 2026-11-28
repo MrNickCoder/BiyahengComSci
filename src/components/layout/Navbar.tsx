@@ -32,7 +32,7 @@ export function Navbar() {
               Biyaheng<span className="text-blue-600">ComSci</span>
             </span>
             <span className="-mt-1 hidden text-[11px] font-medium text-slate-500 sm:block">
-              A Computer Science journey
+              A Computer Science Journey
             </span>
           </span>
         </Link>
@@ -47,12 +47,6 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/#point-2"
-            className="ml-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
-          >
-            Start route ↓
-          </Link>
         </nav>
 
         <button

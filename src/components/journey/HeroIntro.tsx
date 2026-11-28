@@ -8,7 +8,7 @@ export function HeroIntro({ postCount }: { postCount: number }) {
           <div className="flex-1 text-center lg:text-left">
             <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-amber-100 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-900">
               <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" />
-              Stop 1 · Terminal origin
+              INTRODUCTION
             </span>
             <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
               Hop on! Welcome to my{" "}

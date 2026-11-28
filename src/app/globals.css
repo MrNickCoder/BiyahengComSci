@@ -26,7 +26,7 @@ body {
 .cloud-backdrop {
   position: absolute;
   inset: 6px -10px -8px;
-  border-radius: 36px;
+  border-radius: 22px 26px 24px 24px;
   background: #fff;
   box-shadow: 0 14px 30px -8px rgb(14 116 144 / 14%), 0 4px 10px -2px rgb(15 23 42 / 5%);
   pointer-events: none;
@@ -69,27 +69,38 @@ body {
 }
 
 .post-carousel-viewport {
-  scrollbar-color: #94a3b8 #e2e8f0;
-  scrollbar-width: auto;
+  scrollbar-width: none;
 }
 
 .post-carousel-viewport::-webkit-scrollbar {
-  height: 10px;
+  display: none;
 }
 
-.post-carousel-viewport::-webkit-scrollbar-track {
-  border-radius: 9999px;
-  background: #e2e8f0;
+.post-carousel-track {
+  display: grid;
+  width: 100%;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  justify-content: safe center;
+  gap: 2rem;
 }
 
-.post-carousel-viewport::-webkit-scrollbar-thumb {
-  border: 2px solid #e2e8f0;
-  border-radius: 9999px;
-  background: #94a3b8;
+.post-carousel-slide {
+  min-width: 0;
+  padding: 1.5rem 1rem 1.25rem;
+  scroll-snap-align: start;
 }
 
-.post-carousel-viewport::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+@media (min-width: 640px) {
+  .post-carousel-track {
+    grid-auto-columns: calc((100% - 2rem) / 2);
+  }
+}
+
+@media (min-width: 1280px) {
+  .post-carousel-track {
+    grid-auto-columns: calc((100% - 4rem) / 3);
+  }
 }
 
 .font-hand {

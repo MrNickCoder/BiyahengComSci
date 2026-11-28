@@ -1,23 +1,13 @@
-import Link from "next/link";
-
 export function JeepneyFooter() {
   return (
     <footer className="relative z-10 mt-28 overflow-hidden pt-12">
-      <div className="mx-auto mb-3 flex max-w-5xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-end sm:px-6 lg:px-8">
-        <div>
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-6 px-4 pb-4 sm:grid-cols-2 sm:gap-8 sm:px-6 lg:px-8">
+        <div className="text-center sm:text-left">
           <span className="font-hand text-2xl font-bold text-blue-700">End of the line — Para po!</span>
           <h2 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl">Biyaheng Computer Science</h2>
           <p className="mt-1 text-xs text-slate-600 sm:text-sm">A student journal of learning, building, and finding the next stop.</p>
         </div>
-        <nav className="flex items-center gap-2 text-xs font-semibold" aria-label="Footer navigation">
-          <Link href="/#point-1" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-slate-700 shadow-sm hover:bg-slate-50">Back to top ↑</Link>
-          <Link href="/about" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-slate-700 shadow-sm hover:bg-slate-50">About</Link>
-          <Link href="/contact" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-slate-700 shadow-sm hover:bg-slate-50">Contact</Link>
-        </nav>
-      </div>
-
-      <div className="relative w-full pt-6">
-        <div className="mx-auto flex max-w-5xl justify-center px-4 sm:justify-end sm:px-6 lg:px-8">
+        <div className="flex justify-center sm:justify-end">
           <svg className="h-auto w-72 drop-shadow-xl transition-transform hover:scale-[1.02] sm:w-96" viewBox="0 0 420 175" fill="none" role="img" aria-label="Colorful Philippine jeepney illustration">
             <circle cx="26" cy="134" r="7" fill="#CBD5E1" opacity=".75" />
             <circle cx="14" cy="128" r="10" fill="#E2E8F0" opacity=".6" />
@@ -43,11 +33,11 @@ export function JeepneyFooter() {
             {[116, 322].map((x) => <g key={x}><circle cx={x} cy="130" r="22" fill="#1E293B" /><circle cx={x} cy="130" r="11" fill="#CBD5E1" /><circle cx={x} cy="130" r="4" fill="#EF4444" /></g>)}
           </svg>
         </div>
-        <div className="border-t-4 border-amber-400 bg-slate-800 px-4 py-5 text-center text-xs text-slate-300">
-          <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 sm:flex-row">
-            <span className="font-semibold text-white">CS Journey Route · 1st Year to OJT</span>
-            <span className="text-slate-400">© {new Date().getFullYear()} Juan Dela Cruz · Built with Next.js</span>
-          </div>
+      </div>
+      <div className="border-t-4 border-amber-400 bg-slate-800 px-4 py-5 text-center text-xs text-slate-300">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 sm:flex-row">
+          <span className="font-semibold text-white">A Computer Science Journey</span>
+          <span className="text-slate-400">© {new Date().getFullYear()} Charles Gorre</span>
         </div>
       </div>
     </footer>
