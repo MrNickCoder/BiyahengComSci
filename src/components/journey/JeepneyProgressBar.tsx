@@ -6,7 +6,7 @@ import { MILESTONES } from "@/config/milestones";
 import { useActiveMilestone } from "@/hooks/useActiveMilestone";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import jeepneyIcon from "@/public/jeepney.png";
+import jeepneyIcon from "@/public/images/jeepney.png";
 
 export function JeepneyProgressBar() {
   const activeIndex = useActiveMilestone();

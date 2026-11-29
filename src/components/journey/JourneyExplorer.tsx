@@ -1,15 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { MILESTONES } from "@/config/milestones";
 import { CloudPaperCard } from "@/components/journey/CloudPaperCard";
 import { HeroIntro } from "@/components/journey/HeroIntro";
 import { PostCarousel } from "@/components/journey/PostCarousel";
+import { PostModal } from "@/components/post/PostModal";
 import type { BlogPost } from "@/types/blog";
 
 export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
   const [query, setQuery] = useState("");
   const [tagFilter, setTagFilter] = useState("all");
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const openPost = useCallback((post: BlogPost) => setSelectedPost(post), []);
+  const closePost = useCallback(() => setSelectedPost(null), []);
   const availableTags = useMemo(
     () => [...new Set(posts.flatMap((post) => post.tags))].sort((a, b) => a.localeCompare(b)),
     [posts],
@@ -77,13 +81,13 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
               {stagePosts.length ? (
                 stagePosts.length === 1 ? (
                   <div className="mx-auto max-w-2xl px-2 sm:px-0">
-                    <CloudPaperCard post={stagePosts[0]} noteNumber={1} />
+                    <CloudPaperCard post={stagePosts[0]} noteNumber={1} onRead={openPost} />
                   </div>
                 ) : (
                   <PostCarousel label={milestone.label}>
                     {stagePosts.map((post, index) => (
                       <div className="post-carousel-slide" key={post.slug}>
-                        <CloudPaperCard post={post} noteNumber={index + 1} className="h-full" />
+                        <CloudPaperCard post={post} noteNumber={index + 1} onRead={openPost} className="h-full" />
                       </div>
                     ))}
                   </PostCarousel>
@@ -99,6 +103,7 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
           );
         })}
       </div>
+      <PostModal post={selectedPost} onClose={closePost} />
     </>
   );
 }

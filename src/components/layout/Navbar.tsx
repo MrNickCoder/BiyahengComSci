@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import jeepneyIcon from "@/public/jeepney.png";
+import jeepneyIcon from "@/public/images/jeepney.png";
 
 const links = [
   { href: "/", label: "Home" },

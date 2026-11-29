@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import profileImage from "@/public/profile.jpg";
+import profileImage from "@/public/images/profile.jpg";
 
 export function HeroIntro({ postCount }: { postCount: number }) {
   const stats = [
@@ -65,7 +65,7 @@ export function HeroIntro({ postCount }: { postCount: number }) {
               </p>
               <p className="flex justify-between gap-3 text-stone-500">
                 <span>Fuel</span>
-                <strong className="text-right font-medium text-stone-800">Kopiko Blanca</strong>
+                <strong className="text-right font-medium text-stone-800">Kopiko Blanca + Genshin Impact</strong>
               </p>
             </div>
             <Link href="/about" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-journey-teal underline decoration-journey-sky underline-offset-4 transition hover:text-slate-950">

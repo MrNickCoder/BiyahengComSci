@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { resolveContentImage } from "@/lib/image-url";
 import type { BlogPost } from "@/types/blog";
 
@@ -10,10 +9,12 @@ function contentImageLoader({ src }: { src: string }) {
 export function CloudPaperCard({
   post,
   noteNumber,
+  onRead,
   className = "",
 }: {
   post: BlogPost;
   noteNumber: number;
+  onRead: (post: BlogPost) => void;
   className?: string;
 }) {
   const coverImage = resolveContentImage(post.coverImage, post.assetBaseUrl, post.repoRawBaseUrl);
@@ -55,12 +56,14 @@ export function CloudPaperCard({
         </div>
         <div className="mt-5 flex items-center justify-between border-t border-slate-200/80 pl-3.5 pt-3 sm:pl-4">
           <span className="font-hand text-lg text-slate-500">Cloud note #{noteNumber}</span>
-          <Link
-            href={`/posts/${encodeURIComponent(post.slug)}`}
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => onRead(post)}
             className="inline-flex items-center gap-1.5 rounded-xl bg-journey-teal px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-slate-800"
           >
             Read paper <span aria-hidden="true">→</span>
-          </Link>
+          </button>
         </div>
       </div>
     </article>

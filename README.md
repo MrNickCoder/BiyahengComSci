@@ -10,7 +10,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-With the GitHub content variables left unset, the local development server loads example posts from `content-fallback/`. To use the remote source, set all four `CONTENT_REPO_*` values in `.env.local`; set `GITHUB_TOKEN` too for a private content repository. The token must have read access to that repository. Vercel deployments require the remote repository variables and never fall back to local examples.
+With the GitHub content variables left unset, the local development server loads example posts from `content-fallback/`. The configured remote source is `MrNickCoder/BiyahengComSciContents`, branch `main`, folder `contents/`. Set `GITHUB_TOKEN` too for a private content repository. The token must have read access to that repository. Vercel deployments require the remote repository variables and never fall back to local examples.
 
 Open [http://localhost:3000](http://localhost:3000). Run `npm run typecheck` and `npm run build` before deploying.
 
@@ -20,6 +20,7 @@ Open [http://localhost:3000](http://localhost:3000). Run `npm run typecheck` and
 - `src/services/githubPostRepository.ts` implements the `PostRepository` and provides the local-only-unconfigured fallback.
 - `src/lib/markdown.ts` validates frontmatter and creates typed posts.
 - `src/app/posts/[slug]/page.tsx` renders each full Markdown entry.
+- The journey cards open each full Markdown entry in an accessible modal without navigating away.
 - `content-fallback/` contains example posts for local bootstrapping; it is not the remote content source.
 - `docs/` explains the architecture, content format, UI mechanics, and Vercel deployment.
 

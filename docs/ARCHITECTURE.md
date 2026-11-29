@@ -13,8 +13,8 @@ GitHubMarkdownRepository ── local fallback only when remote config is absent
         ▼
 parseMarkdownPost ── validate frontmatter ── BlogPost
         │
-        ├── Home server route ── JourneyExplorer / CloudPaperCard
-        └── /posts/[slug] ── MarkdownRenderer
+        ├── Home server route ── JourneyExplorer / CloudPaperCard ── PostModal / MarkdownRenderer
+        └── Direct /posts/[slug] URL ── MarkdownRenderer
 
 Content push ── authenticated POST /api/revalidate
         └── clear github-content tag + revalidate journey and post pages
