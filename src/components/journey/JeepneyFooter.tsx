@@ -1,10 +1,10 @@
 export function JeepneyFooter() {
   return (
-    <footer className="relative z-10 mt-28 overflow-hidden pt-12">
+    <footer className="relative z-10 mt-28 w-screen max-w-[100vw] overflow-hidden pt-12">
       <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-6 px-4 pb-4 sm:grid-cols-2 sm:gap-8 sm:px-6 lg:px-8">
         <div className="text-center sm:text-left">
           <span className="font-hand text-2xl font-bold text-journey-teal">End of the line — Para po!</span>
-          <h2 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl">Biyaheng Computer Science</h2>
+          <h2 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl">Biyaheng<span className="text-journey-teal">ComSci</span></h2>
           <p className="mt-1 text-xs text-slate-600 sm:text-sm">A student journal of learning, building, and finding the next stop.</p>
         </div>
         <div className="flex justify-center sm:justify-end">

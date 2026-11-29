@@ -15,7 +15,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-journey-mist/70 bg-white/90 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-screen max-w-[100vw] border-b border-journey-mist/70 bg-white/90 shadow-sm backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Biyaheng CS home">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-journey-ice transition-transform group-hover:scale-105">

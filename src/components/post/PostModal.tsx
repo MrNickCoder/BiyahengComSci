@@ -10,10 +10,16 @@ export function PostModal({ post, onClose }: { post: BlogPost | null; onClose: (
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (post && dialog && !dialog.open) dialog.showModal();
+    if (!post || !dialog) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    if (!dialog.open) dialog.showModal();
 
     return () => {
       if (dialog?.open) dialog.close();
+      document.body.style.overflow = previousOverflow;
     };
   }, [post]);
 
@@ -42,7 +48,7 @@ export function PostModal({ post, onClose }: { post: BlogPost | null; onClose: (
       }}
       className="fixed inset-0 m-0 grid h-dvh max-h-none w-screen max-w-none place-items-center overflow-hidden border-0 bg-transparent p-4 text-slate-900 backdrop:bg-slate-950/60"
     >
-      <article className="mx-auto flex max-h-full w-full max-w-3xl flex-col overflow-y-auto rounded-3xl border border-journey-mist/70 bg-white p-5 shadow-2xl sm:p-8">
+      <article className="post-modal-scroll mx-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-3xl flex-col overflow-y-auto overscroll-contain rounded-3xl border border-journey-mist/70 bg-white p-5 pr-3 shadow-2xl sm:p-8 sm:pr-5">
         <header className="border-b border-journey-mist/60 pb-5">
           <div className="flex items-start justify-between gap-5">
             <div className="min-w-0">
