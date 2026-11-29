@@ -3,6 +3,7 @@ import { JeepneyFooter } from "@/components/journey/JeepneyFooter";
 import { JeepneyProgressBar } from "@/components/journey/JeepneyProgressBar";
 import { ParallaxClouds } from "@/components/journey/ParallaxClouds";
 import { Navbar } from "@/components/layout/Navbar";
+// @ts-expect-error Next.js processes global CSS imports; TypeScript may not have a CSS module declaration.
 import "./globals.css";
 
 export const metadata: Metadata = {
