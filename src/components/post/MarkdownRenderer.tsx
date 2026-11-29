@@ -3,6 +3,8 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
+import { isValidElement, type ReactNode } from "react";
+import { CodeBlock } from "@/components/post/CodeBlock";
 import { resolveContentImage } from "@/lib/image-url";
 import type { BlogPost } from "@/types/blog";
 
@@ -17,6 +19,18 @@ export function MarkdownRenderer({ post }: { post: BlogPost }) {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, rehypeSanitize]}
         components={{
+          pre: ({ children }) => {
+            const codeElement = isValidElement<{ className?: string; children?: ReactNode }>(children)
+              ? children
+              : null;
+            const className = codeElement?.props.className ?? "";
+            const language = className.match(/language-([^\s]+)/)?.[1];
+            return (
+              <CodeBlock language={language}>
+                {codeElement?.props.children}
+              </CodeBlock>
+            );
+          },
           img: ({ src, alt }) => {
             const imageUrl = resolveContentImage(
               typeof src === "string" ? src : undefined,
