@@ -2,7 +2,7 @@
 
 ## Configure the source repository
 
-Create Markdown posts under `contents/` in `MrNickCoder/BiyahengComSciContents` on the `main` branch. Configure `CONTENT_REPO_OWNER=MrNickCoder`, `CONTENT_REPO_NAME=BiyahengComSciContents`, `CONTENT_REPO_BRANCH=main`, and `CONTENT_REPO_PATH=contents` in `.env.local` or the Vercel project. All four values are required to select the remote repository. For a private repository, also set a read-only `GITHUB_TOKEN`. Public repositories need no token.
+Create a separate GitHub repository and add Markdown posts under the configured `CONTENT_REPO_PATH` (for example `posts/`). Configure `CONTENT_REPO_OWNER`, `CONTENT_REPO_NAME`, `CONTENT_REPO_BRANCH`, and `CONTENT_REPO_PATH` in `.env.local` or the Vercel project. All four values are required to select the remote repository. For a private repository, also set a read-only `GITHUB_TOKEN`. Public repositories need no token.
 
 ## Post format
 
