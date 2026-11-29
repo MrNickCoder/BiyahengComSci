@@ -29,6 +29,18 @@ The contact form opens the visitor's email application; it does not transmit or 
 
 The authenticated `POST /api/revalidate` endpoint clears the shared Markdown fetch cache and revalidates the journey and post routes. Set `REVALIDATE_SECRET` and configure the content-repository webhook or an Actions workflow to call the endpoint after content changes. See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
 
+## Documentation
+
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Components](./docs/COMPONENTS.md)
+- [Content guide](./docs/CONTENT_GUIDE.md)
+- [Data flow](./docs/DATA_FLOW.md)
+- [Deployment](./docs/DEPLOYMENT.md)
+- [Security](./docs/SECURITY.md)
+- [Testing](./docs/TESTING.md)
+- [Text styling](./docs/TEXT_STYLING.md)
+- [Troubleshooting](./docs/TROUBLESHOOTING.md)
+
 ## Deploy
 
 Import the project into Vercel, configure the environment variables for the target environment, and deploy. Remote repository settings are required for Vercel; the fallback exists for a convenient local first boot.
