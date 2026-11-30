@@ -3,7 +3,7 @@ import { JeepneyFooter } from "@/components/journey/JeepneyFooter";
 import { JeepneyProgressBar } from "@/components/journey/JeepneyProgressBar";
 import { ParallaxClouds } from "@/components/journey/ParallaxClouds";
 import { Navbar } from "@/components/layout/Navbar";
-// @ts-expect-error
+// @ts-expect-error -- Next.js resolves global CSS side-effect imports.
 import "./globals.css";
 
 export const metadata: Metadata = {
