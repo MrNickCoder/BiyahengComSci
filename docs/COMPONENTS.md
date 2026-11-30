@@ -37,6 +37,7 @@ Renders the site identity, shared jeepney mark, desktop links, and mobile menu.
 
 - The route list is declared once in the component and used for desktop and mobile navigation.
 - The mobile menu is toggled by local `menuOpen` state and closes when a route is selected.
+- The theme button is placed immediately after the Contact link on desktop and beside the menu button on mobile. It stores `light` or `dark` in `localStorage` and applies the selection through `html[data-theme]`.
 - The menu button exposes `aria-expanded` and a state-specific accessible name.
 - The header spans the viewport; its inner content is constrained to the shared site width.
 
@@ -64,6 +65,8 @@ The scrollbar palette and shared colors are defined in `src/app/globals.css` as:
 | `journey-mist` | `#B4D4FF` | Borders and subtle fills |
 | `journey-sky` | `#86B6F6` | Scrollbar thumb and accents |
 | `journey-teal` | `#176B87` | Interactive and high-contrast accents |
+
+The selected color mode is persisted by `Navbar`. Dark-mode surface, text, paper, cloud, and scrollbar treatments are scoped to `html[data-theme="dark"]` in the same stylesheet; a first visit uses the light palette.
 
 ## Journey components
 
