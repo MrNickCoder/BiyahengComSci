@@ -141,9 +141,9 @@ Renders the fixed seven-stop route at the bottom of the viewport, including the 
 **File:** `src/components/journey/ParallaxClouds.tsx`  
 **Runtime:** Client component
 
-Provides decorative cloud and sun elements behind page content. The wrapper is `aria-hidden` and ignores pointer input, so it does not interfere with navigation or reading.
+Provides decorative cloud, sun/moon, star, and cityscape elements behind page content. The wrapper is `aria-hidden` and ignores pointer input, so it does not interfere with navigation or reading. The skyline uses layered silhouettes and window details, with restrained light- and dark-theme colors.
 
-The elements use `data-parallax-speed` and `data-parallax-sun` attributes consumed by `useParallax`; adjust the decorative markup here and the motion calculations in the hook.
+Cloud and sun elements use `data-parallax-speed` and `data-parallax-sun` attributes consumed by `useParallax`; adjust the decorative markup here and the motion calculations in the hook. The cityscape is fixed to the bottom of the viewport and stays behind page content.
 
 ## Post reader components
 

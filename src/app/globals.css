@@ -145,6 +145,30 @@ body::-webkit-scrollbar-button:single-button,
   transition: opacity 300ms ease;
 }
 
+.cityscape {
+  opacity: 0.2;
+}
+
+.cityscape-far {
+  fill: #b4d4ff;
+  opacity: 0.48;
+}
+
+.cityscape-mid {
+  fill: #86b6f6;
+  opacity: 0.42;
+}
+
+.cityscape-near {
+  fill: #176b87;
+  opacity: 0.2;
+}
+
+.cityscape-windows {
+  fill: #eef5ff;
+  opacity: 0.55;
+}
+
 .post-carousel-viewport {
   scrollbar-width: none;
 }
@@ -471,6 +495,27 @@ html[data-theme="dark"] [data-parallax-sun]::after {
 
 html[data-theme="dark"] .night-stars {
   opacity: 0.72;
+}
+
+html[data-theme="dark"] .cityscape {
+  opacity: 0.82;
+}
+
+html[data-theme="dark"] .cityscape-far {
+  fill: #1b2c40;
+}
+
+html[data-theme="dark"] .cityscape-mid {
+  fill: #20364e;
+}
+
+html[data-theme="dark"] .cityscape-near {
+  fill: #2b4661;
+}
+
+html[data-theme="dark"] .cityscape-windows {
+  fill: #86b6f6;
+  opacity: 0.24;
 }
 
 html[data-theme="dark"] [data-parallax-speed] {
