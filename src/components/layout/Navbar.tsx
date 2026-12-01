@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import jeepneyIcon from "@/public/images/jeepney.png";
 
@@ -12,6 +13,7 @@ const links = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
@@ -52,7 +54,12 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-xl px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`relative rounded-xl px-4 py-2 text-sm transition-colors hover:bg-stone-100 hover:text-stone-900 ${
+                  pathname === link.href
+                    ? "bg-journey-ice font-semibold text-journey-teal after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:rounded-full after:bg-journey-teal"
+                    : "font-medium text-stone-600"
+                }`}
               >
                 {link.label}
               </Link>
@@ -102,7 +109,12 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-100"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={`block rounded-xl border-l-2 px-3.5 py-2.5 text-sm hover:bg-stone-100 ${
+                pathname === link.href
+                  ? "border-journey-teal bg-journey-ice font-semibold text-journey-teal"
+                  : "border-transparent font-medium text-stone-700"
+              }`}
             >
               {link.label}
             </Link>

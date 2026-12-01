@@ -36,6 +36,7 @@ The homepage loads posts on the server in `src/app/page.tsx`, then passes the ty
 Renders the site identity, shared jeepney mark, desktop links, and mobile menu.
 
 - The route list is declared once in the component and used for desktop and mobile navigation.
+- The current route is read with `usePathname`; the matching link receives an active visual marker and `aria-current="page"` in both navigation layouts.
 - The mobile menu is toggled by local `menuOpen` state and closes when a route is selected.
 - The theme button is placed immediately after the Contact link on desktop and beside the menu button on mobile. It stores `light` or `dark` in `localStorage` and applies the selection through `html[data-theme]`.
 - The menu button exposes `aria-expanded` and a state-specific accessible name.
