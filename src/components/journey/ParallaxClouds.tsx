@@ -12,7 +12,7 @@ export function ParallaxClouds() {
       <div className="night-stars absolute inset-0" />
       <svg
         data-cityscape
-        className="cityscape absolute inset-x-0 bottom-0 h-36 w-full sm:h-48"
+        className="cityscape absolute inset-x-0 bottom-0 h-56 w-full sm:h-72 lg:h-96"
         viewBox="0 0 1440 220"
         preserveAspectRatio="xMidYMax slice"
         fill="none"
