@@ -8,7 +8,7 @@ export function JeepneyFooter() {
           <p className="mt-1 text-xs text-slate-600 sm:text-sm">A student journal of learning, building, and finding the next stop.</p>
         </div>
         <div className="flex justify-center sm:justify-end">
-          <svg className="h-auto w-72 drop-shadow-xl transition-transform hover:scale-[1.02] sm:w-96" viewBox="0 0 420 175" fill="none" role="img" aria-label="Illustration of a Philippine jeepney">
+          <svg className="h-auto w-72 translate-y-10 drop-shadow-xl transition-transform hover:scale-[1.02] sm:w-96" viewBox="0 0 420 175" fill="none" role="img" aria-label="Illustration of a Philippine jeepney">
             <circle cx="26" cy="134" r="7" fill="#B4D4FF" opacity=".75" />
             <circle cx="14" cy="128" r="10" fill="#EEF5FF" opacity=".6" />
             <circle cx="38" cy="138" r="5" fill="#86B6F6" opacity=".7" />
