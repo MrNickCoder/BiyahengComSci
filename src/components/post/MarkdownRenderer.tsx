@@ -5,6 +5,8 @@ import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { isValidElement, type ReactNode } from "react";
 import { CodeBlock } from "@/components/post/CodeBlock";
+import { MermaidDiagram } from "@/components/post/MermaidDiagram";
+import { TerminalBlock } from "@/components/post/TerminalBlock";
 import { resolveContentImage } from "@/lib/image-url";
 import type { BlogPost } from "@/types/blog";
 
@@ -25,6 +27,16 @@ export function MarkdownRenderer({ post }: { post: BlogPost }) {
               : null;
             const className = codeElement?.props.className ?? "";
             const language = className.match(/language-([^\s]+)/)?.[1];
+            const source = extractCode(codeElement?.props.children);
+
+            if (language === "mermaid") {
+              return <MermaidDiagram chart={source} />;
+            }
+
+            if (language && ["terminal", "console", "shellsession"].includes(language.toLowerCase())) {
+              return <TerminalBlock output={source} />;
+            }
+
             return (
               <CodeBlock language={language}>
                 {codeElement?.props.children}
@@ -61,4 +73,11 @@ export function MarkdownRenderer({ post }: { post: BlogPost }) {
       </ReactMarkdown>
     </div>
   );
+}
+
+function extractCode(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(extractCode).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) return extractCode(node.props.children);
+  return "";
 }

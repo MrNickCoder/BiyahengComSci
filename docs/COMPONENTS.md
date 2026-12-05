@@ -21,7 +21,9 @@ HomePage (server)
     │   └── PostCarousel (when a stop has multiple posts)
     └── PostModal
         └── MarkdownRenderer
-            └── CodeBlock (for fenced code)
+            ├── CodeBlock (for fenced code)
+            ├── TerminalBlock (for simulated terminal sessions)
+            └── MermaidDiagram (for Mermaid fences)
 ```
 
 The homepage loads posts on the server in `src/app/page.tsx`, then passes the typed `BlogPost[]` into `JourneyExplorer`. The browser does not fetch the Markdown repository itself. The explorer owns only temporary presentation state: search text, selected tag, and the post currently open in the reader.
@@ -169,7 +171,7 @@ Uses the native modal `<dialog>` element to display the full post without changi
 
 Converts the post body with `react-markdown`, GitHub Flavored Markdown, and sanitized raw HTML. It customizes:
 
-- `pre` blocks to extract a `language-*` class and render `CodeBlock`.
+- `pre` blocks to extract a `language-*` class and route regular code to `CodeBlock`, terminal/console/shellsession fences to `TerminalBlock`, and Mermaid fences to `MermaidDiagram`.
 - Images to resolve content-repository-relative URIs and display with Next.js `Image`.
 - Links to use the site’s themed link style and open in a separate tab.
 
@@ -190,6 +192,22 @@ Write code in the content repository with normal fenced Markdown:
 System.out.println("Hello, World!");
 ```
 ~~~
+
+### `TerminalBlock`
+
+**File:** `src/components/post/TerminalBlock.tsx`
+**Props:** `{ output: string }`
+**Runtime:** Server component
+
+Displays a fenced text block in a terminal-style panel. It is intentionally presentational: no commands are executed. Post authors provide command prompts and expected output in the Markdown source.
+
+### `MermaidDiagram`
+
+**File:** `src/components/post/MermaidDiagram.tsx`
+**Props:** `{ chart: string }`
+**Runtime:** Client component
+
+Loads Mermaid in the browser and renders chart source from a `mermaid` Markdown fence. Mermaid strict security mode is enabled, and the renderer regenerates the chart when the site theme changes. Invalid syntax produces a visible error and exposes the source for correction.
 
 ### `ContactForm`
 

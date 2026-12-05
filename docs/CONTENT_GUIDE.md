@@ -40,6 +40,36 @@ public static void main(String[] args) {
 
 The reader adds a language label and copy button automatically. Supported labels are presentation-only; JavaScript, TypeScript, Java, Python, C++, SQL, Bash, JSON, HTML, CSS, and plain text all work. Unlabelled fences use the `CODE` label.
 
+## Terminal output
+
+Use a `terminal` fence to show a simulated terminal session. The block is display-only: commands are never executed by the website. Include prompts and output as plain text:
+
+~~~md
+```terminal
+$ npm run build
+> biyaheng-cs@1.0.0 build
+> next build
+
+✓ Compiled successfully
+```
+~~~
+
+The `console` and `shellsession` fence labels render in the same terminal style.
+
+## Mermaid diagrams
+
+Use a `mermaid` fence and Mermaid diagram syntax. Diagrams render in the reader, and their theme follows the site’s light/dark setting:
+
+~~~md
+```mermaid
+flowchart LR
+  A[Write Markdown] --> B[Fetch from GitHub]
+  B --> C[Render post]
+```
+~~~
+
+Invalid Mermaid syntax displays an error and the original source so it can be corrected.
+
 Allowed `milestone` values are `1st-year`, `2nd-year`, `3rd-year`, `4th-year`, `ojt`, and `reflection`. Use unique slugs and ISO-compatible dates. The OJT section supports any number of posts (include at least three to match the prototype).
 
 ## Images and safe rendering

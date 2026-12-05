@@ -356,6 +356,89 @@ body::-webkit-scrollbar-button:single-button,
   padding: 0;
 }
 
+.terminal-block {
+  margin: 1.25rem 0;
+  overflow: hidden;
+  border: 1px solid #26364a;
+  border-radius: 0.75rem;
+  background: #0b1220;
+  box-shadow: 0 10px 24px -12px rgb(15 23 42 / 45%);
+}
+
+.terminal-header {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgb(148 163 184 / 20%);
+  background: #111b2b;
+  padding: 0.375rem 0.875rem;
+  color: #a9bacd;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.terminal-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #62c79b;
+  box-shadow: 0 0 8px rgb(98 199 155 / 55%);
+}
+
+.markdown-content .terminal-output {
+  max-height: 32rem;
+  overflow: auto;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 1rem 1.125rem;
+  color: #d3e2f1;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  scrollbar-color: #527da9 transparent;
+  white-space: pre;
+}
+
+.terminal-output code {
+  color: inherit;
+  font: inherit;
+}
+
+.mermaid-diagram {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border: 1px solid rgb(180 212 255 / 65%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 72%);
+  padding: 1rem;
+}
+
+.mermaid-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.mermaid-error {
+  color: #9f1239;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mermaid-source {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  color: #475569;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.8rem;
+  white-space: pre;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -535,6 +618,19 @@ html[data-theme="dark"] .markdown-content code:not(pre code) {
 
 html[data-theme="dark"] .markdown-content img {
   border-color: #344a63;
+}
+
+html[data-theme="dark"] .mermaid-diagram {
+  border-color: #344a63;
+  background: #142236;
+}
+
+html[data-theme="dark"] .mermaid-error {
+  color: #fda4af;
+}
+
+html[data-theme="dark"] .mermaid-source {
+  color: #bdc9d8;
 }
 
 html[data-theme="dark"] .markdown-content a:hover {
