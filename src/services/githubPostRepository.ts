@@ -1,6 +1,4 @@
 import "server-only";
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
 import { parseMarkdownPost } from "@/lib/markdown";
 import type { BlogPost, PostMilestone, PostRepository } from "@/types/blog";
 
@@ -20,8 +18,18 @@ interface ContentRepositoryConfig {
 function getRemoteConfig(): ContentRepositoryConfig | null {
   const { CONTENT_REPO_OWNER, CONTENT_REPO_NAME, CONTENT_REPO_BRANCH, CONTENT_REPO_PATH } =
     process.env;
-  if (!CONTENT_REPO_OWNER || !CONTENT_REPO_NAME || !CONTENT_REPO_BRANCH || !CONTENT_REPO_PATH) {
+  if (!CONTENT_REPO_OWNER && !CONTENT_REPO_NAME && !CONTENT_REPO_BRANCH && !CONTENT_REPO_PATH) {
     return null;
+  }
+  if (!CONTENT_REPO_OWNER || !CONTENT_REPO_NAME || !CONTENT_REPO_BRANCH || !CONTENT_REPO_PATH) {
+    const values = {
+      CONTENT_REPO_OWNER,
+      CONTENT_REPO_NAME,
+      CONTENT_REPO_BRANCH,
+      CONTENT_REPO_PATH,
+    };
+    const missingValues = Object.entries(values).filter(([, value]) => !value).map(([key]) => key);
+    throw new Error(`Incomplete content repository configuration. Missing: ${missingValues.join(", ")}.`);
   }
 
   return {
@@ -89,19 +97,6 @@ async function fetchRemotePosts(config: ContentRepositoryConfig): Promise<BlogPo
   return sortPosts(posts);
 }
 
-async function fetchFallbackPosts(): Promise<BlogPost[]> {
-  const fallbackRoot = path.join(process.cwd(), "content-fallback");
-  const files = await readdir(fallbackRoot, { withFileTypes: true });
-  const markdownFiles = files.filter((file) => file.isFile() && file.name.endsWith(".md"));
-  const posts = await Promise.all(
-    markdownFiles.map(async (file) => {
-      const body = await readFile(path.join(fallbackRoot, file.name), "utf8");
-      return parseMarkdownPost(body, file.name, "/images", "/images");
-    }),
-  );
-  return sortPosts(posts);
-}
-
 function sortPosts(posts: BlogPost[]): BlogPost[] {
   const slugs = new Set<string>();
   for (const post of posts) {
@@ -116,11 +111,7 @@ function sortPosts(posts: BlogPost[]): BlogPost[] {
 class GitHubMarkdownRepository implements PostRepository {
   async getAllPosts(): Promise<BlogPost[]> {
     const config = getRemoteConfig();
-    if (config) return fetchRemotePosts(config);
-    if (process.env.VERCEL) {
-      throw new Error("Set all CONTENT_REPO_* variables before deploying to Vercel.");
-    }
-    return fetchFallbackPosts();
+    return config ? fetchRemotePosts(config) : [];
   }
 
   async getPostsByMilestone(milestone: PostMilestone): Promise<BlogPost[]> {

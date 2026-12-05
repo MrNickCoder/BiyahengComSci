@@ -8,7 +8,7 @@ The app is a Next.js App Router project. Server components retrieve typed posts 
 GitHub content repository
         │ Git tree + Markdown (fetch cache: 60 seconds)
         ▼
-GitHubMarkdownRepository ── local fallback only when remote config is absent
+GitHubMarkdownRepository ── empty post list when remote config is absent
         │
         ▼
 parseMarkdownPost ── validate frontmatter ── BlogPost
@@ -27,4 +27,4 @@ Content push ── authenticated POST /api/revalidate
 - **DRY:** `MILESTONES` is the single source for the seven numbered stops, descriptions, section IDs, route labels, and filters.
 - **KISS:** Posts are Markdown files in Git. Small hooks handle scroll position and parallax without a state library or animation dependency.
 
-Remote settings are all-or-nothing. If any required `CONTENT_REPO_*` setting is missing during local development, the local fallback is used. Vercel requires all four settings and fails clearly if they are missing. If a configured GitHub request fails or Markdown is invalid, the error is surfaced instead of silently switching content sources.
+Remote settings are all-or-nothing. If all `CONTENT_REPO_*` settings are absent, the repository returns an empty post list and the journey renders its empty states. A partial configuration reports which settings are missing. If a configured GitHub request fails or Markdown is invalid, the error is surfaced.

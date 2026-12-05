@@ -7,10 +7,10 @@
 
    | Variable | Required | Purpose |
    | --- | --- | --- |
-   | `CONTENT_REPO_OWNER` | Yes | GitHub owner of the content repository |
-   | `CONTENT_REPO_NAME` | Yes | Content repository name |
-   | `CONTENT_REPO_BRANCH` | Yes | Branch to read |
-   | `CONTENT_REPO_PATH` | Yes | Folder containing `.md` posts |
+   | `CONTENT_REPO_OWNER` | If loading posts | GitHub owner of the content repository |
+   | `CONTENT_REPO_NAME` | If loading posts | Content repository name |
+   | `CONTENT_REPO_BRANCH` | If loading posts | Branch to read |
+   | `CONTENT_REPO_PATH` | If loading posts | Folder containing `.md` posts |
    | `GITHUB_TOKEN` | Private source only | Read-only token for the content repository |
    | `REVALIDATE_SECRET` | Yes for webhook | Long random secret used to authorize cache revalidation |
    | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Contact email opened by the contact form |
@@ -30,4 +30,4 @@ For a native GitHub webhook, set its webhook secret to the same value and the en
 
 ## Validation and local boot
 
-Run `npm run typecheck` and `npm run build` before deployment. For local setup, copy `.env.example` to `.env.local`; with the four repository settings unset, the sample Markdown in `content-fallback/` is used. A configured remote-source failure is returned as an error rather than masked by fallback content.
+Run `npm run typecheck` and `npm run build` before deployment. For local setup, copy `.env.example` to `.env.local`. If all four repository settings are unset, the site loads with an empty journey; set all four to display GitHub-hosted posts. A partial configuration or a configured remote-source failure is reported as an error.
