@@ -145,7 +145,7 @@ Renders the fixed seven-stop route at the bottom of the viewport, including the 
 
 Provides decorative cloud, sun/moon, star, and cityscape elements behind page content. The wrapper is `aria-hidden` and ignores pointer input, so it does not interfere with navigation or reading. The skyline uses layered silhouettes and window details, with restrained light- and dark-theme colors.
 
-Cloud and sun elements use `data-parallax-speed` and `data-parallax-sun` attributes consumed by `useParallax`; adjust the decorative markup here and the motion calculations in the hook. The cityscape is fixed to the bottom of the viewport and stays behind page content.
+Cloud and sun elements use `data-parallax-speed` and `data-parallax-sun` attributes consumed by `useParallax`. Cityscape groups use `data-cityscape-speed`; each skyline layer moves sideways at a different rate as page scroll progress changes. The SVG extends beyond the viewport edges to prevent gaps during movement. The hook batches scroll updates with `requestAnimationFrame` and disables parallax when reduced motion is requested.
 
 ## Post reader components
 
@@ -232,7 +232,7 @@ Listens to passive scroll and resize events, coalescing measurements into an ani
 **File:** `src/hooks/useParallax.ts`  
 **Argument:** `RefObject<HTMLDivElement | null>`
 
-Updates cloud and sun transforms in a scheduled animation frame as the user scrolls. It caps cloud movement, maps the sun across the horizontal viewport using total page progress, recalculates on resize, and does no parallax work when reduced motion is requested.
+Updates cloud, skyline, and sun transforms in a scheduled animation frame as the user scrolls. It caps cloud movement, moves skyline layers sideways at different speeds, maps the sun across the horizontal viewport using total page progress, recalculates on resize, and does no parallax work when reduced motion is requested.
 
 ## Routes and composition
 

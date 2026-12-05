@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { JeepneyFooter } from "@/components/journey/JeepneyFooter";
 import { JeepneyProgressBar } from "@/components/journey/JeepneyProgressBar";
-import { ParallaxClouds } from "@/components/journey/ParallaxClouds";
+import { ParallaxEffect } from "@/components/journey/ParallaxEffect";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
@@ -18,7 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className="scroll-smooth">
       <body className="w-screen max-w-[100vw] min-h-screen overflow-x-hidden pb-12.75 antialiased selection:bg-journey-mist selection:text-slate-900 sm:pb-18.75">
         <Navbar />
-        <ParallaxClouds />
+        <ParallaxEffect />
         {children}
         <JeepneyFooter />
         <JeepneyProgressBar />

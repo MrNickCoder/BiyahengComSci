@@ -20,6 +20,13 @@ export function useParallax(containerRef: RefObject<HTMLDivElement | null>) {
           cloud.style.transform = `translate3d(0, ${offset}px, 0)`;
         });
 
+        container.querySelectorAll<SVGGElement>("[data-cityscape-speed]").forEach((layer) => {
+          const speed = Number(layer.dataset.cityscapeSpeed);
+          const travelDistance = window.innerWidth * 0.08 * speed;
+          const offset = (0.5 - progress) * travelDistance;
+          layer.style.transform = `translate3d(${offset}px, 0, 0)`;
+        });
+
         const sun = container.querySelector<HTMLElement>("[data-parallax-sun]");
         if (sun) {
           const travelDistance = Math.max(0, window.innerWidth - sun.offsetWidth - window.innerWidth * 0.16);
