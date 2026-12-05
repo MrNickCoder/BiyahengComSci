@@ -33,6 +33,15 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
     () => searchedPosts.filter((post) => tagFilter === "all" || post.tags.includes(tagFilter)),
     [searchedPosts, tagFilter],
   );
+  const readerPosts = useMemo(
+    () =>
+      MILESTONES.filter((milestone) => milestone.key !== "intro").flatMap((milestone) =>
+        (milestone.key === "reflection" ? searchedPosts : filteredPosts).filter(
+          (post) => post.milestone === milestone.key,
+        ),
+      ),
+    [filteredPosts, searchedPosts],
+  );
 
   return (
     <>
@@ -103,7 +112,12 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
           );
         })}
       </div>
-      <PostModal post={selectedPost} onClose={closePost} />
+      <PostModal
+        post={selectedPost}
+        posts={readerPosts}
+        onNavigate={setSelectedPost}
+        onClose={closePost}
+      />
     </>
   );
 }

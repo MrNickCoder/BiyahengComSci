@@ -159,6 +159,7 @@ Uses the native modal `<dialog>` element to display the full post without changi
 
 - Resolves the milestone label from `MILESTONES` and displays the date, summary, tags, and rendered Markdown.
 - Opening locks document body scrolling; the modal panel owns vertical scrolling and contains scroll chaining.
+- Previous and next controls traverse the currently visible posts in journey-section order, keeping the dialog open and returning the reader panel to the top for each post. Controls disable at the start and end of the sequence.
 - Closing with the X, Escape, or backdrop restores the body’s previous overflow style without programmatically moving the page to a new scroll position.
 - The close button receives initial focus. Native dialog behavior keeps focus within the modal while it is open.
 - The modal panel is constrained to the viewport height and has rounded, themed scrollbars.
