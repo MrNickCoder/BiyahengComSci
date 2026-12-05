@@ -616,6 +616,36 @@ html[data-theme="dark"] .markdown-content code:not(pre code) {
   background: #24364c;
 }
 
+html[data-theme="dark"] .markdown-content {
+  color: #d3deeb;
+}
+
+html[data-theme="dark"] .markdown-content :is(h1, h2, h3, h4, h5, h6) {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .markdown-content blockquote {
+  border-left-color: #86b6f6;
+  color: #c4d0df;
+}
+
+html[data-theme="dark"] .markdown-content a {
+  color: #8bd3e8;
+  text-decoration-color: #527da9;
+}
+
+html[data-theme="dark"] .markdown-content a:hover {
+  color: #d8f1fa;
+}
+
+html[data-theme="dark"] .markdown-content :is(th, td) {
+  border-color: #40546c;
+}
+
+html[data-theme="dark"] .markdown-content hr {
+  border-color: #344a63;
+}
+
 html[data-theme="dark"] .markdown-content img {
   border-color: #344a63;
 }
@@ -631,10 +661,6 @@ html[data-theme="dark"] .mermaid-error {
 
 html[data-theme="dark"] .mermaid-source {
   color: #bdc9d8;
-}
-
-html[data-theme="dark"] .markdown-content a:hover {
-  color: #d7e6f4;
 }
 
 html[data-theme="dark"] [class~="hover:bg-stone-100"]:hover,
