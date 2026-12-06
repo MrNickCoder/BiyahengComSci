@@ -17,6 +17,8 @@ slug: "a-useful-post-title"
 milestone: 1st-year
 date: 2025-09-15
 summary: "A short preview shown on the journey card."
+subjects:
+  - CC101
 tags:
   - Programming
   - Reflection
@@ -25,6 +27,8 @@ coverImage: images/project-preview.jpg
 
 Markdown content goes here. **GFM** tables, task lists, and fenced code blocks are supported.
 ```
+
+`subjects` is optional and accepts a list of strings. All subjects are shown as labels above the card title. If a post has no subjects, the first tag is used instead.
 
 ## Code blocks
 

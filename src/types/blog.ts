@@ -15,6 +15,7 @@ export interface BlogPost {
   milestone: PostMilestone;
   date: string;
   summary: string;
+  subjects: string[];
   tags: string[];
   coverImage?: string;
   body: string;

@@ -18,16 +18,24 @@ export function CloudPaperCard({
   className?: string;
 }) {
   const coverImage = resolveContentImage(post.coverImage, post.assetBaseUrl, post.repoRawBaseUrl);
+  const primaryLabels = post.subjects.length > 0 ? post.subjects : [post.tags[0] ?? "Journey note"];
 
   return (
     <article className={`cloud-wrapper relative flex flex-col pt-6 ${className}`}>
       <div aria-hidden="true" className="cloud-backdrop" />
       <div className="paper-sheet relative z-10 flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div className="paper-margin-line pl-3.5 sm:pl-4">
-          <div className="mb-2.5 flex items-center justify-between gap-2">
-            <span className="rounded-full border border-journey-mist bg-journey-ice px-2.5 py-0.5 text-[11px] font-semibold text-journey-teal">
-              {post.tags[0] ?? "Journey note"}
-            </span>
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {primaryLabels.map((label, index) => (
+                <span
+                  key={`${label}-${index}`}
+                  className="rounded-full border border-journey-mist bg-journey-ice px-2.5 py-0.5 text-[11px] font-semibold text-journey-teal"
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
             <time className="text-xs font-medium text-slate-400" dateTime={post.date}>
               {new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(new Date(post.date))}
             </time>

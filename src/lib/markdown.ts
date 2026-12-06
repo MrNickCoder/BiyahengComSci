@@ -27,6 +27,10 @@ export function parseMarkdownPost(
   if (!Array.isArray(data.tags) || !data.tags.every((tag: unknown) => typeof tag === "string")) {
     throw new Error(`Markdown file "${fileName}" must provide "tags" as a list of strings.`);
   }
+  const subjects = data.subjects === undefined ? [] : data.subjects;
+  if (!Array.isArray(subjects) || !subjects.every((subject: unknown) => typeof subject === "string")) {
+    throw new Error(`Markdown file "${fileName}" must provide "subjects" as a list of strings.`);
+  }
 
   const dateValue = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date;
   const date = requireText(dateValue, "date", fileName);
@@ -45,6 +49,7 @@ export function parseMarkdownPost(
     milestone,
     date,
     summary: requireText(data.summary, "summary", fileName),
+    subjects: subjects.map((subject: string) => subject.trim()).filter(Boolean),
     tags: data.tags.map((tag: string) => tag.trim()).filter(Boolean),
     coverImage: typeof data.coverImage === "string" ? data.coverImage.trim() : undefined,
     body: content.trim(),
