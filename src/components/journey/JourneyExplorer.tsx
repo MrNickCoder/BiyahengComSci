@@ -6,6 +6,7 @@ import { CloudPaperCard } from "@/components/journey/CloudPaperCard";
 import { HeroIntro } from "@/components/journey/HeroIntro";
 import { PostCarousel } from "@/components/journey/PostCarousel";
 import { PostModal } from "@/components/post/PostModal";
+import { sortPostsByDate } from "@/lib/post-order";
 import type { BlogPost } from "@/types/blog";
 
 export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
@@ -14,20 +15,21 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const openPost = useCallback((post: BlogPost) => setSelectedPost(post), []);
   const closePost = useCallback(() => setSelectedPost(null), []);
+  const orderedPosts = useMemo(() => sortPostsByDate(posts), [posts]);
   const availableTags = useMemo(
-    () => [...new Set(posts.flatMap((post) => post.tags))].sort((a, b) => a.localeCompare(b)),
-    [posts],
+    () => [...new Set(orderedPosts.flatMap((post) => post.tags))].sort((a, b) => a.localeCompare(b)),
+    [orderedPosts],
   );
 
   const searchedPosts = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
     return term
-      ? posts.filter((post) => {
+      ? orderedPosts.filter((post) => {
           const searchableText = [post.title, post.summary, ...post.tags].join(" ").toLocaleLowerCase();
           return searchableText.includes(term);
         })
-      : posts;
-  }, [posts, query]);
+      : orderedPosts;
+  }, [orderedPosts, query]);
 
   const filteredPosts = useMemo(
     () => searchedPosts.filter((post) => tagFilter === "all" || post.tags.includes(tagFilter)),
@@ -45,7 +47,7 @@ export function JourneyExplorer({ posts }: { posts: BlogPost[] }) {
 
   return (
     <>
-      <HeroIntro postCount={posts.length} />
+      <HeroIntro postCount={orderedPosts.length} />
 
       <section aria-label="Find journey notes" className="rounded-3xl border border-journey-mist/60 bg-white/80 p-4 shadow-sm backdrop-blur sm:flex sm:items-end sm:justify-between sm:gap-5 sm:p-5">
         <div className="flex-1">

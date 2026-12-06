@@ -1,5 +1,6 @@
 import "server-only";
 import { parseMarkdownPost } from "@/lib/markdown";
+import { sortPostsByDate } from "@/lib/post-order";
 import type { BlogPost, PostMilestone, PostRepository } from "@/types/blog";
 
 interface GitHubTree {
@@ -105,7 +106,7 @@ function sortPosts(posts: BlogPost[]): BlogPost[] {
     }
     slugs.add(post.slug);
   }
-  return posts.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  return sortPostsByDate(posts);
 }
 
 class GitHubMarkdownRepository implements PostRepository {
