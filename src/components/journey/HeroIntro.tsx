@@ -57,7 +57,7 @@ export function HeroIntro({ postCount }: { postCount: number }) {
             <div className="mt-5 space-y-3 border-t border-journey-mist/70 pt-4 text-sm">
               <p className="flex justify-between gap-3 text-stone-500">
                 <span>Interests</span>
-                <strong className="text-right font-medium text-stone-800">Full-stack & home labs</strong>
+                <strong className="text-right font-medium text-stone-800">Full-Stack, Servers & Home Labs</strong>
               </p>
               <p className="flex justify-between gap-3 text-stone-500">
                 <span>OJT</span>

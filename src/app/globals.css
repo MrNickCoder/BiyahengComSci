@@ -711,6 +711,25 @@ html[data-theme="dark"] .mermaid-diagram {
   background: #142236;
 }
 
+html[data-theme="dark"] .mermaid-diagram .transition {
+  stroke: #b6dfff !important;
+  stroke-width: 2.5px !important;
+}
+
+html[data-theme="dark"] .mermaid-diagram marker path {
+  fill: #b6dfff !important;
+  stroke: #b6dfff !important;
+}
+
+html[data-theme="dark"] .mermaid-diagram .edgeLabel .labelBkg {
+  background-color: #24364c !important;
+}
+
+html[data-theme="dark"] .mermaid-diagram .edgeLabel .labelBkg .edgeLabel,
+html[data-theme="dark"] .mermaid-diagram .edgeLabel .labelBkg .edgeLabel p {
+  color: #f1f5f9 !important;
+}
+
 html[data-theme="dark"] .mermaid-controls button {
   border-color: #52657b;
   background: #1b2b40;
