@@ -410,16 +410,72 @@ body::-webkit-scrollbar-button:single-button,
 
 .mermaid-diagram {
   margin: 1.5rem 0;
-  overflow-x: auto;
+  overflow: hidden;
   border: 1px solid rgb(180 212 255 / 65%);
   border-radius: 1rem;
   background: rgb(255 255 255 / 72%);
   padding: 1rem;
 }
 
+.mermaid-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.mermaid-controls button {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.25rem 0.625rem;
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mermaid-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.mermaid-controls button:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+.mermaid-controls output {
+  min-width: 3rem;
+  color: #475569;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.mermaid-viewport {
+  max-height: min(70vh, 48rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: grab;
+  touch-action: none;
+}
+
+.mermaid-viewport:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: -2px;
+}
+
+.mermaid-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
 .mermaid-diagram svg {
   display: block;
-  max-width: 100%;
+  width: max(100%, var(--mermaid-width, 0px));
+  max-width: none;
   height: auto;
   margin: 0 auto;
 }
@@ -653,6 +709,16 @@ html[data-theme="dark"] .markdown-content img {
 html[data-theme="dark"] .mermaid-diagram {
   border-color: #344a63;
   background: #142236;
+}
+
+html[data-theme="dark"] .mermaid-controls button {
+  border-color: #52657b;
+  background: #1b2b40;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .mermaid-controls output {
+  color: #bdc9d8;
 }
 
 html[data-theme="dark"] .mermaid-error {
