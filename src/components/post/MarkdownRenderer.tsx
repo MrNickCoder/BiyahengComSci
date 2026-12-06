@@ -1,8 +1,10 @@
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
+import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import { isValidElement, type ReactNode } from "react";
 import { CodeBlock } from "@/components/post/CodeBlock";
 import { MermaidDiagram } from "@/components/post/MermaidDiagram";
@@ -18,8 +20,8 @@ export function MarkdownRenderer({ post }: { post: BlogPost }) {
   return (
     <div className="markdown-content">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeSanitize]}
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeKatex]}
         components={{
           pre: ({ children }) => {
             const codeElement = isValidElement<{ className?: string; children?: ReactNode }>(children)

@@ -4,6 +4,7 @@ import { JeepneyProgressBar } from "@/components/journey/JeepneyProgressBar";
 import { ParallaxEffect } from "@/components/journey/ParallaxEffect";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
+import "katex/dist/katex.min.css";
 
 export const metadata: Metadata = {
   title: {

@@ -40,6 +40,20 @@ public static void main(String[] args) {
 
 The reader adds a language label and copy button automatically. Supported labels are presentation-only; JavaScript, TypeScript, Java, Python, C++, SQL, Bash, JSON, HTML, CSS, and plain text all work. Unlabelled fences use the `CODE` label.
 
+## Mathematical equations
+
+Inline equations use single dollar signs, and display equations use double dollar signs. The reader renders both with KaTeX:
+
+~~~md
+Sets: ($A \cup B$), the complement ($A^c$), and negation ($\neg P$).
+
+$$
+\frac{a}{b} = c
+$$
+~~~
+
+KaTeX runs after raw HTML has been sanitized, so generated math markup is rendered without allowing unsanitized post HTML.
+
 ## Terminal output
 
 Use a `terminal` fence to show a simulated terminal session. The block is display-only: commands are never executed by the website. Include prompts and output as plain text:
