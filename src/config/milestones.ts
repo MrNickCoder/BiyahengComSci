@@ -12,7 +12,7 @@ export interface Milestone {
 
 export const MILESTONES: Milestone[] = [
   {
-    id: "point-1",
+    id: "intro",
     point: 1,
     label: "Introduction",
     shortLabel: "Intro",
@@ -21,7 +21,7 @@ export const MILESTONES: Milestone[] = [
     key: "intro",
   },
   {
-    id: "point-2",
+    id: "1st-year",
     point: 2,
     label: "1st Year",
     shortLabel: "1st Yr",
@@ -30,7 +30,7 @@ export const MILESTONES: Milestone[] = [
     key: "1st-year",
   },
   {
-    id: "point-3",
+    id: "2nd-year",
     point: 3,
     label: "2nd Year",
     shortLabel: "2nd Yr",
@@ -39,7 +39,7 @@ export const MILESTONES: Milestone[] = [
     key: "2nd-year",
   },
   {
-    id: "point-4",
+    id: "3rd-year",
     point: 4,
     label: "3rd Year",
     shortLabel: "3rd Yr",
@@ -48,7 +48,7 @@ export const MILESTONES: Milestone[] = [
     key: "3rd-year",
   },
   {
-    id: "point-5",
+    id: "ojt",
     point: 5,
     label: "OJT Experience",
     shortLabel: "OJT",
@@ -57,7 +57,7 @@ export const MILESTONES: Milestone[] = [
     key: "ojt",
   },
   {
-    id: "point-6",
+    id: "4th-year",
     point: 6,
     label: "4th Year",
     shortLabel: "4th Yr",
@@ -66,7 +66,7 @@ export const MILESTONES: Milestone[] = [
     key: "4th-year",
   },
   {
-    id: "point-7",
+    id: "reflection",
     point: 7,
     label: "Final Reflection",
     shortLabel: "Reflection",
